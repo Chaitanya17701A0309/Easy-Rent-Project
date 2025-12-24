@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  postgres-db:
+    image: postgres:15
+    container_name: easy-rent-postgres
+    environment:
+      POSTGRES_DB: playground
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: easy-rent-app
+    depends_on:
+      - postgres-db
+    ports:
+      - "9090:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/playground
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      MAIL_SMTP_HOST: smtp.gmail.com
+      MAIL_SMTP_PORT: 587
+      MAIL_SMTP_USERNAME: test@example.com
+      MAIL_SMTP_PASSWORD: dummy-password
+
+volumes:
+  postgres-data:
